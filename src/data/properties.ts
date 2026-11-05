@@ -31,7 +31,7 @@ export const properties: readonly Property[] = [
     href: '/inwestycje/pisarzowice-etap-ii',
     title: 'Dom wolnostojący w Pisarzowicach (etap II)',
     location: 'Pisarzowice',
-    price: '895 000 zł',
+    price: '830 000 zł',
     size: '135 m²',
     plot: '650 m²',
     status: 'Stan deweloperski',

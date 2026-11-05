@@ -80,7 +80,7 @@ const sampleHtml = (main = '<h1>Usługi</h1><p>Dom &amp; ogród</p>', canonical 
 
 test('built HTML produces deterministic Markdown with visible semantics and safe absolute links', async () => {
   const { renderBuiltPage } = await import('../scripts/lib/agent-html.mjs');
-  const html = sampleHtml('<h1>Usługi</h1><p>Budowa <strong>domów</strong>.</p><ul><li>Stan surowy</li><li>Stan deweloperski</li></ul><p><a href="/#kontakt">Kontakt</a> <a href="tel:+48571328993">+48 571 328 993</a></p><p>ul. Do lasu 25</p><img src="/dom.webp" alt="Dom z etapu I"><p>135 m², działka 700 m², 895 000 zł</p>');
+  const html = sampleHtml('<h1>Usługi</h1><p>Budowa <strong>domów</strong>.</p><ul><li>Stan surowy</li><li>Stan deweloperski</li></ul><p><a href="/#kontakt">Kontakt</a> <a href="tel:+48571328993">+48 571 328 993</a></p><p>ul. Do lasu 25</p><img src="/dom.webp" alt="Dom z etapu I"><p>135 m², działka 700 m², 830 000 zł</p>');
   const markdown = await renderBuiltPage(html, '/');
   assert.equal(markdown, await renderBuiltPage(html, '/'));
   assert.match(markdown, /^# Usługi\n/);
@@ -90,7 +90,7 @@ test('built HTML produces deterministic Markdown with visible semantics and safe
   assert.match(markdown, /tel:\+48571328993/);
   assert.match(markdown, /ul\. Do lasu 25/);
   assert.match(markdown, /!\[Dom z etapu I\]\(https:\/\/www.investdom.com.pl\/dom.webp\)/);
-  assert.match(markdown, /135 m², działka 700 m², 895 000 zł/);
+  assert.match(markdown, /135 m², działka 700 m², 830 000 zł/);
   assert.doesNotMatch(markdown, /Nawigacja|Stopka/);
   const linkedPlan = await renderBuiltPage(sampleHtml('<h1>Projekt</h1><a href="/plan.png"><img src="/plan-small.png" alt="Parter"><span>Powiększ rzut</span></a>'), '/');
   assert.match(linkedPlan, /\[!\[Parter\]\(https:\/\/www\.investdom\.com\.pl\/plan-small\.png\) Powiększ rzut\]\(https:\/\/www\.investdom\.com\.pl\/plan\.png\)/);

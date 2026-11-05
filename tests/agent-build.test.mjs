@@ -23,7 +23,7 @@ test('every generated page exists, has its canonical source and only real local 
   const home = await read('/index.md');
   assert.ok(home.includes(company.telephoneDisplay));
   assert.ok(home.includes(company.address.streetAddress));
-  assert.match(home, /895 000 zł/);
+  assert.match(home, /830 000 zł/);
   assert.match(home, /135 m²/);
   assert.match(home, /650 m²/);
 });
