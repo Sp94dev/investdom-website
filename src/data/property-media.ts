@@ -39,6 +39,8 @@ export const propertyPhoto = {
   alt: 'Dom jednorodzinny w Pisarzowicach — wizualizacja otoczenia',
 };
 
+export const propertyListingPhoto = { image: garden, alt: 'Dom w Pisarzowicach widziany z ogrodu' };
+
 // Both original photo groups were confirmed as the offered house on 2026-10-20.
 // The garden varies between sessions; no claim that every photo shows today's surroundings.
 export const propertyGallery: readonly PropertyMedia[] = [

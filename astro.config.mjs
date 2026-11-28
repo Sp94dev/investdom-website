@@ -12,6 +12,7 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'server',
   adapter: vercel(),
+  build: { inlineStylesheets: 'always' },
   vite: {
     plugins: [tailwindcss()]
   },

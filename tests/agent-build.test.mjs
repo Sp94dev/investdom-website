@@ -28,6 +28,23 @@ test('every generated page exists, has its canonical source and only real local 
   assert.match(home, /650 m²/);
 });
 
+test('built Markdown contact links keep the selected topic and reference', async () => {
+  const house = 'Dom wolnostojący w Pisarzowicach (etap II)';
+  const cases = [
+    ['/projekty-domow.md', 'Zapytaj o wycenę budowy', 'budowa', 'projekt'],
+    ['/inwestycje/pisarzowice-etap-ii.md', 'Umów oglądanie', 'ogladanie', 'nieruchomosc'],
+  ];
+  for (const [path, label, topic, reference] of cases) {
+    const markdown = await read(path);
+    const link = [...markdown.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].find(([, text]) => text === label);
+    assert.ok(link, path);
+    const url = new URL(link[2]);
+    assert.equal(url.hash, '#kontakt');
+    assert.equal(url.searchParams.get('temat'), topic);
+    assert.equal(url.searchParams.get(reference), house);
+  }
+});
+
 test('built discovery resolves to the exact skill bytes and one truthful resource', async () => {
   const index = JSON.parse(await read('/.well-known/agent-skills/index.json'));
   assert.equal(index.skills.length, 1);

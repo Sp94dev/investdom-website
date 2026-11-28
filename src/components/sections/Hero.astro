@@ -1,9 +1,32 @@
 ---
 import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
-import { Picture } from "astro:assets";
-import { propertyPhoto } from "../../data/property-media";
-import PhotoCaption from "../ui/PhotoCaption.astro";
+import { getImage } from "astro:assets";
+import heroImage from "../../assets/images/pisarzowice/IMG_3254.jpg";
+import { contactHref } from "../../lib/contact";
+
+const mobile = {
+  src: heroImage,
+  width: 900,
+  height: 1500,
+  fit: "cover" as const,
+  widths: [420, 600, 760, 900],
+  quality: 35,
+};
+const wide = {
+  src: heroImage,
+  width: heroImage.width,
+  height: heroImage.height,
+  widths: [800, 1000, 1200, 1360, 1600, heroImage.width],
+  quality: 35,
+};
+const [mobileAvif, mobileWebp, wideAvif, wideWebp] = await Promise.all([
+  getImage({ ...mobile, format: "avif" }),
+  getImage({ ...mobile, format: "webp" }),
+  getImage({ ...wide, format: "avif" }),
+  getImage({ ...wide, format: "webp" }),
+]);
+const wideSizes = "max(100vw, 120vh, 800px)";
 ---
 
 <section
@@ -12,22 +35,23 @@ import PhotoCaption from "../ui/PhotoCaption.astro";
   <!-- Background Image with Stronger Overlay -->
   <div class="absolute inset-0 z-0">
     <!-- Zdjęcie tła -->
-    <Picture
-      src={propertyPhoto.image}
-      alt={propertyPhoto.alt}
-      class="w-full h-full object-cover object-[75%_center] lg:object-center"
-      pictureAttributes={{ class: "contents" }}
-      width={propertyPhoto.image.width}
-      height={propertyPhoto.image.height}
-      widths={[800, 1200, 1600, propertyPhoto.image.width]}
-      sizes="max(100vw, 160vh, 1067px)"
-      formats={["avif", "webp"]}
-      fallbackFormat="webp"
-      quality={35}
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
+    <picture class="contents">
+      <source media="(width < 640px)" type="image/avif" srcset={mobileAvif.srcSet.attribute} sizes="max(100vw, 54vh, 360px)" />
+      <source media="(width < 640px)" type="image/webp" srcset={mobileWebp.srcSet.attribute} sizes="max(100vw, 54vh, 360px)" />
+      <source type="image/avif" srcset={wideAvif.srcSet.attribute} sizes={wideSizes} />
+      <img
+        src={wideWebp.src}
+        srcset={wideWebp.srcSet.attribute}
+        sizes={wideSizes}
+        width={heroImage.width}
+        height={heroImage.height}
+        alt="Dom INVESTDOM w Pisarzowicach widziany od strony ogrodu"
+        class="w-full h-full object-cover object-center"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
 
     <!-- WARSTWA 1: Bazowy ciemny overlay -->
     <div class="absolute inset-0 bg-navy-900/40"></div>
@@ -49,13 +73,12 @@ import PhotoCaption from "../ui/PhotoCaption.astro";
       class="absolute inset-0 bg-gradient-to-b from-navy-900/0 via-transparent to-transparent"
     >
     </div>
-    <PhotoCaption />
   </div>
 
   <!-- Content - Left Aligned, closer to edge -->
   <Container class="relative z-10 !mx-0 !max-w-none">
     <div
-      class="space-y-2 md:space-y-4 md:ml-6 lg:ml-12 xl:ml-48 opacity-0 translate-y-8 animate-fade-in-up lg:max-w-4xl"
+      class="space-y-2 md:space-y-4 md:ml-6 lg:ml-12 xl:ml-48 lg:max-w-4xl"
     >
       <h1
         class="font-heading font-bold text-2xl md:text-3xl lg:text-4xl text-white leading-tight drop-shadow-xl"
@@ -75,14 +98,14 @@ import PhotoCaption from "../ui/PhotoCaption.astro";
 
       <div class="flex flex-col sm:flex-row gap-4 pt-4">
         <Button
-          href="#domy"
+          href="/domy-na-sprzedaz-bielsko"
           variant="primary"
           class="!text-lg !px-8 !py-4 shadow-xl shadow-navy-900/30 hover:scale-105 transition-transform"
         >
           Chcę kupić dom
         </Button>
         <Button
-          href="#kontakt"
+          href={contactHref("budowa")}
           variant="secondary"
           class="!text-lg !px-8 !py-4 shadow-xl shadow-black/20 hover:scale-105 transition-transform"
         >
@@ -92,29 +115,3 @@ import PhotoCaption from "../ui/PhotoCaption.astro";
     </div>
   </Container>
 </section>
-
-<style>
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(2rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    animation-delay: 0.2s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-fade-in-up {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-</style>

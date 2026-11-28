@@ -7,7 +7,8 @@ import Footer from "../../components/layout/Footer.astro";
 import Container from "../../components/ui/Container.astro";
 import Button from "../../components/ui/Button.astro";
 import PropertySpecs from "../../components/ui/PropertySpecs.astro";
-import PhotoCaption from "../../components/ui/PhotoCaption.astro";
+import { company } from "../../data/company.mjs";
+import { contactHref } from "../../lib/contact";
 import { Picture, getImage } from "astro:assets";
 import { properties } from "../../data/properties";
 import { getCanonicalUrl } from "../../lib/seo.mjs";
@@ -32,7 +33,7 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
 ---
 
 <Layout
-  title="Dom na sprzedaż Pisarzowice — 135 m², etap II | INVESTDOM"
+  title={`Dom na sprzedaż Pisarzowice — ${property.size}, etap II | INVESTDOM`}
   description={`Dom wolnostojący w Pisarzowicach koło Bielska-Białej: ${property.size}, działka ${property.plot}, ${property.price}. Zdjęcia, układ pomieszczeń i kontakt w sprawie oglądania.`}
   structuredData={[breadcrumbSchema]}
 >
@@ -56,7 +57,6 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
         <div class="grid lg:grid-cols-2">
           <div class="relative self-start lg:self-center">
             <Picture src={property.image} alt={property.imageAlt} widths={[400, 640, 960, 1280, 1600]} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" formats={["avif", "webp"]} fallbackFormat="webp" quality={55} loading="eager" fetchpriority="high" class="w-full h-auto" />
-            <PhotoCaption />
           </div>
           <div class="p-6 md:p-10">
             <p class="text-sm font-medium text-navy-900 mb-4">{property.stage}</p>
@@ -64,14 +64,13 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
             <div class="text-slate-600 mb-6 space-y-3">
               {property.description.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
             </div>
-            <PropertySpecs size={property.size} plot={property.plot} status={property.status} />
-            <p class="text-slate-600 mb-4">{property.rooms} pokoje · {property.bathrooms} łazienki</p>
+            <PropertySpecs size={property.size} plot={property.plot} rooms={property.rooms} status={property.status} />
             <ul class="flex flex-wrap gap-2 mb-6">
               {property.features.map((feature) => <li class="px-3 py-1.5 bg-navy-900/5 text-navy-900 text-sm rounded-full">{feature}</li>)}
             </ul>
             <p class="text-slate-600 text-sm">Cena</p>
             <p class="font-heading font-bold text-3xl text-navy-900 mb-6">{property.price}</p>
-            <Button href="/#kontakt">Umów się na oglądanie</Button>
+            <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", property.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
           </div>
         </div>
       </section>
@@ -91,8 +90,8 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
       </section>
 
       <section aria-labelledby="plans-title" class="mb-12">
-        <h2 id="plans-title" class="font-heading font-bold text-3xl text-navy-900 mb-4">Układ pomieszczeń</h2>
-        <p class="text-slate-600 mb-6 max-w-3xl">Na parterze zaplanowano salon z jadalnią, kuchnię i garaż. Na poddaszu są trzy sypialnie i łazienka.</p>
+        <h2 id="plans-title" class="font-heading font-bold text-3xl text-navy-900 mb-4">Układ pomieszczeń projektu</h2>
+        <p class="text-slate-600 mb-6 max-w-3xl">Na parterze zaplanowano salon z jadalnią, dodatkowy pokój, kuchnię i garaż. Na poddaszu są trzy sypialnie i łazienka.</p>
         <div class="grid lg:grid-cols-2 gap-6">
           {property.plans.map((plan, index) => (
             <figure class="bg-white p-4 md:p-6 rounded-2xl border border-stone-200">
@@ -118,7 +117,7 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
       <section aria-labelledby="contact-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200">
         <h2 id="contact-title" class="font-heading font-bold text-2xl text-navy-900 mb-4">Obejrzyj dom w Pisarzowicach</h2>
         <p class="text-slate-600 mb-6">Zadzwoń lub napisz do nas. Ustalimy dogodny termin oglądania.</p>
-        <Button href="/#kontakt">Umów się na oglądanie</Button>
+        <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", property.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
         <p class="mt-6 text-slate-600">Masz własną działkę? Sprawdź naszą <a href="/budowa-domow-pod-klucz" class="text-navy-900 underline underline-offset-4">ofertę budowy domu</a>.</p>
       </section>
     </Container>

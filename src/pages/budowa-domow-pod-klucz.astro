@@ -9,6 +9,7 @@ import Button from "../components/ui/Button.astro";
 import { Picture } from "astro:assets";
 import { properties } from "../data/properties";
 import { getServiceSchema } from "../lib/seo.mjs";
+import { contactHref } from "../lib/contact";
 
 if (!Astro.site) throw new Error("The canonical site URL must be configured in Astro.");
 const property = properties[0];
@@ -34,7 +35,7 @@ const photos = property.gallery.slice(0, 2);
             od fundamentów po wykończenie. Możesz zlecić nam stan surowy,
             deweloperski lub budowę pod klucz.
           </p>
-          <Button href="/#kontakt">Zapytaj o wycenę</Button>
+          <Button href={contactHref("budowa")}>Zapytaj o wycenę</Button>
         </section>
 
         <section aria-labelledby="scope-title">
@@ -42,15 +43,18 @@ const photos = property.gallery.slice(0, 2);
           <div class="grid md:grid-cols-3 gap-6">
             <div class="bg-white p-6 rounded-2xl border border-stone-200">
               <h3 class="font-bold text-xl text-navy-900 mb-3">Stan surowy</h3>
-              <p class="text-slate-600">Od prac ziemnych i fundamentów przez ściany i stropy po konstrukcję i pokrycie dachu.</p>
+              <p class="text-slate-600">Stan surowy otwarty obejmuje konstrukcję budynku i dach; zamknięty obejmuje także stolarkę zamykającą budynek. Szczegółowy zakres ustalamy indywidualnie.</p>
+              <a href={contactHref("budowa")} class="inline-block mt-4 text-navy-900 underline underline-offset-4">Zapytaj o wycenę</a>
             </div>
             <div class="bg-white p-6 rounded-2xl border border-stone-200">
               <h3 class="font-bold text-xl text-navy-900 mb-3">Stan deweloperski</h3>
               <p class="text-slate-600">Okna i drzwi, instalacje, tynki, wylewki oraz elewacja. Szczegółowy zakres ustalamy przed rozpoczęciem prac.</p>
+              <a href={contactHref("budowa")} class="inline-block mt-4 text-navy-900 underline underline-offset-4">Zapytaj o wycenę</a>
             </div>
             <div class="bg-white p-6 rounded-2xl border border-stone-200">
               <h3 class="font-bold text-xl text-navy-900 mb-3">Budowa pod klucz</h3>
               <p class="text-slate-600">Budowa wraz z wykończeniem wnętrz. Razem ustalamy zakres wykończenia i dobieramy materiały.</p>
+              <a href={contactHref("budowa")} class="inline-block mt-4 text-navy-900 underline underline-offset-4">Zapytaj o wycenę</a>
             </div>
           </div>
         </section>
@@ -67,7 +71,7 @@ const photos = property.gallery.slice(0, 2);
 
         <section aria-labelledby="example-title">
           <h2 id="example-title" class="font-heading font-bold text-3xl text-navy-900 mb-4">Zobacz dom w Pisarzowicach</h2>
-          <p class="text-slate-600 mb-6">Tak wygląda dom z naszej inwestycji w Pisarzowicach koło Bielska-Białej.</p>
+          <p class="text-slate-600 mb-6">Dom z inwestycji INVESTDOM w Pisarzowicach koło Bielska-Białej ma {property.size} i jest gotowy w stanie deweloperskim. Zdjęcia pokazują budynek i jego otoczenie.</p>
           <div class="grid md:grid-cols-2 gap-6 mb-6">
             {photos.map((photo, index) => (
               <figure class="bg-white rounded-2xl overflow-hidden border border-stone-200">
@@ -78,7 +82,7 @@ const photos = property.gallery.slice(0, 2);
           </div>
           <div class="flex flex-wrap gap-4">
             <Button href={property.href} variant="outline">Zobacz dom i cenę w Pisarzowicach</Button>
-            <Button href="/#kontakt">Zapytaj o wycenę</Button>
+            <Button href={contactHref("budowa")}>Zapytaj o wycenę</Button>
           </div>
         </section>
       </div>

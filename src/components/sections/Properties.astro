@@ -2,7 +2,8 @@
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import PropertySpecs from '../ui/PropertySpecs.astro';
-import PhotoCaption from '../ui/PhotoCaption.astro';
+import { company } from "../../data/company.mjs";
+import { contactHref } from "../../lib/contact";
 import { Picture } from 'astro:assets';
 import { properties } from '../../data/properties';
 ---
@@ -38,9 +39,9 @@ import { properties } from '../../data/properties';
                 class="absolute inset-0 w-full h-full object-cover object-[75%_center]"
                 pictureAttributes={{ class: "contents" }}
                 width={800}
-                height={450}
-                widths={[400, 640, 800, 1200, 1600]}
-                sizes="(min-width: 1024px) 1200px, (min-width: 640px) max(calc(100vw - 48px), 534px), max(calc(100vw - 32px), 534px)"
+                height={600}
+                widths={[400, 640, 800, 960, 1200, 1600, 2000]}
+                sizes="(min-width: 1024px) 800px, (min-width: 640px) calc(100vw - 50px), max(calc(100vw - 34px), 400px)"
                 formats={["avif", "webp"]}
                 fallbackFormat="webp"
                 quality={45}
@@ -52,7 +53,6 @@ import { properties } from '../../data/properties';
                   Na sprzedaż
                 </span>
               </div>
-              <PhotoCaption />
             </div>
 
             <!-- Content -->
@@ -70,12 +70,13 @@ import { properties } from '../../data/properties';
               </p>
               <p class="text-sm font-medium text-navy-900 mb-6">{property.stage}</p>
 
-              <PropertySpecs size={property.size} plot={property.plot} status={property.status} />
+              <PropertySpecs size={property.size} plot={property.plot} rooms={property.rooms} status={property.status} />
 
               <!-- Price -->
               <div class="mb-6 pb-6 border-b border-stone-100">
                 <span class="text-slate-500 text-sm">Cena</span>
-                <p class="font-heading font-bold text-3xl text-navy-900">{property.price}</p>
+                <p class="font-heading font-bold text-3xl text-navy-900 mb-3">{property.price}</p>
+                <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", property.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
               </div>
 
               <!-- Features -->

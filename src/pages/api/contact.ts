@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CONTACT_MESSAGES, validateContactData } from '../../lib/contact';
 import { createContactEmail, escapeHtml } from '../../lib/contact-email';
+import { company } from '../../data/company.mjs';
 
 export const prerender = false;
 // urlencoded Polish/non-Latin text can use up to nine bytes per UTF-16 unit.
@@ -98,12 +99,11 @@ export const POST: APIRoute = async ({ request }) => {
     if (!validated.ok) return reply(request, 400, validated.error);
     const honeypot = (payload as Record<string, unknown>).website;
     if (honeypot !== undefined && (typeof honeypot !== 'string' || honeypot.length > 0)) {
-      return reply(request, 200, CONTACT_MESSAGES.success, true);
+      return reply(request, 400, CONTACT_MESSAGES.invalid);
     }
 
     const apiKey = import.meta.env.RESEND_API_KEY?.trim();
-    // Preserve the destination until the owner confirms the fallback domain.
-    const to = (import.meta.env.CONTACT_EMAIL || 'kontakt@investdom.com.pl').trim();
+    const to = (import.meta.env.CONTACT_EMAIL || company.email).trim();
     if (!apiKey || !to) {
       console.error('Contact delivery configuration is missing.');
       return reply(request, 503, CONTACT_MESSAGES.unavailable);

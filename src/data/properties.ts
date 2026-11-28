@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import { propertyPhoto, propertyGallery, propertyPlans } from './property-media';
+import { propertyListingPhoto, propertyGallery, propertyPlans } from './property-media';
 
 export interface Property {
   id: string;
@@ -11,7 +11,7 @@ export interface Property {
   plot: string;
   status: string;
   stage: string;
-  rooms: number;
+  rooms: string;
   bathrooms: number;
   features: readonly string[];
   image: ImageMetadata;
@@ -35,12 +35,12 @@ export const properties: readonly Property[] = [
     size: '135 m²',
     plot: '650 m²',
     status: 'Stan deweloperski',
-    stage: 'Etap II w trakcie realizacji',
-    rooms: 4,
+    stage: 'Etap II całej inwestycji jest w trakcie realizacji',
+    rooms: '4 pokoje i salon',
     bathrooms: 2,
     features: ['Pompa ciepła', 'Garaż', '2 łazienki', '3 sypialnie'],
-    image: propertyPhoto.image,
-    imageAlt: propertyPhoto.alt,
+    image: propertyListingPhoto.image,
+    imageAlt: propertyListingPhoto.alt,
     gallery: propertyGallery,
     plans: propertyPlans,
     description:

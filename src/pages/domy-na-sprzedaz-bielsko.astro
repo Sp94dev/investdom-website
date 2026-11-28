@@ -7,7 +7,8 @@ import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import Container from "../components/ui/Container.astro";
 import Button from "../components/ui/Button.astro";
-import PhotoCaption from "../components/ui/PhotoCaption.astro";
+import { company } from "../data/company.mjs";
+import { contactHref } from "../lib/contact";
 import { Picture } from "astro:assets";
 import { propertyLocations as districts } from "../data/properties";
 ---
@@ -67,8 +68,7 @@ import { propertyLocations as districts } from "../data/properties";
                           {offer.status}
                         </span>
                       </div>
-                      <PhotoCaption />
-                    </div>
+                            </div>
 
                     <div class="p-8 flex flex-col flex-grow">
                       <h3 class="font-bold text-2xl text-navy-900 mb-4">
@@ -76,7 +76,7 @@ import { propertyLocations as districts } from "../data/properties";
                       </h3>
                       <p class="text-sm font-medium text-navy-900 mb-4">{offer.stage}</p>
 
-                      <PropertySpecs size={offer.size} plot={offer.plot} />
+                      <PropertySpecs size={offer.size} plot={offer.plot} rooms={offer.rooms} status={offer.status} />
 
                       <div class="mb-6 mt-2">
                         {offer.description && (
@@ -107,6 +107,7 @@ import { propertyLocations as districts } from "../data/properties";
                             {offer.price}
                           </span>
                         </div>
+                        <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", offer.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
                         <Button href={offer.href} variant="primary">
                           Zobacz szczegóły domu
                         </Button>

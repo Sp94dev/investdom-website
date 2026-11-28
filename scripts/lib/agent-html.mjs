@@ -34,7 +34,7 @@ function escapeText(value) {
 function safeUrl(value, canonical) {
   if (!value) return null;
   try {
-    const url = new URL(value.replaceAll('&amp;', '&'), canonical);
+    const url = new URL(value.replace(/&(?:amp|#0*38|#x0*26);/gi, '&'), canonical);
     return ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol) ? url.href.replace(/[()]/g, (c) => c === '(' ? '%28' : '%29') : null;
   } catch { return null; }
 }

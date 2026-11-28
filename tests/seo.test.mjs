@@ -79,13 +79,56 @@ test('built sitemap contains all canonical, indexable public URLs', async () => 
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).href).sort(), paths.map((path) => 'https://www.investdom.com.pl' + path).sort());
 });
 
-test('visible contact details and telephone links use the confirmed business data', () => {
+test('visible contact details, links and metadata use the confirmed business data', () => {
+  const email = 'kontakt@investdom.com.pl';
   for (const page of pages) {
     const body = page.html.split('<body')[1];
     assert.match(body, /href="tel:\+48571328993"/);
     assert.match(body, /\+48 571 328 993/);
     assert.match(body, /ul\. Do lasu 25/);
+    const mailLinks = [...body.matchAll(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.ok(mailLinks.length > 0, page.path);
+    for (const [, href, label] of mailLinks) {
+      assert.equal(href, email);
+      assert.equal(label.trim(), email);
+    }
+    assert.equal(page.meta.contact, email);
+    assert.equal(page.meta['reply-to'], email);
     assert.doesNotMatch(body, /571\s*328\s*983|Na Lasu/);
+    assert.doesNotMatch(page.html, /kontakt@investdom\.pl/);
+  }
+});
+
+test('quote links always preselect construction and property viewing keeps the offer name', () => {
+  const links = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*((?:Zapytaj o wycenę(?: budowy)?|Umów oglądanie))\s*<\/a>/g)]
+    .map(([, href, label]) => ({ url: new URL(href.replace(/&(?:amp|#38);/g, '&'), base), label }));
+  const propertyName = 'Dom wolnostojący w Pisarzowicach (etap II)';
+
+  for (const path of ['/', '/budowa-domow-pod-klucz', '/projekty-domow']) {
+    const page = pages.find((item) => item.path === path);
+    const quotes = links(page.html).filter(({ label }) => label.startsWith('Zapytaj'));
+    assert.ok(quotes.length > 0, path);
+    for (const { url } of quotes) {
+      assert.equal(url.pathname, '/');
+      assert.equal(url.hash, '#kontakt');
+      assert.equal(url.searchParams.get('temat'), 'budowa');
+      assert.equal(url.searchParams.get('projekt'), path === '/projekty-domow' ? propertyName : null);
+    }
+  }
+
+  for (const path of ['/', '/domy-na-sprzedaz-bielsko', '/inwestycje/pisarzowice-etap-ii']) {
+    const page = pages.find((item) => item.path === path);
+    const viewings = links(page.html).filter(({ label }) => label === 'Umów oglądanie');
+    assert.ok(viewings.length > 0, path);
+    for (const { url } of viewings) {
+      assert.equal(url.pathname, '/');
+      assert.equal(url.hash, '#kontakt');
+      assert.equal(url.searchParams.get('temat'), 'ogladanie');
+      assert.equal(url.searchParams.get('nieruchomosc'), propertyName);
+    }
+    for (const fact of ['830 000 zł', '135 m²', '650 m²', '4 pokoje i salon', 'Stan deweloperski', 'Etap II całej inwestycji jest w trakcie realizacji']) {
+      assert.ok(page.html.includes(fact), `${path}: ${fact}`);
+    }
   }
 });
 
@@ -93,11 +136,11 @@ test('investment exposes facts, project plans and usable image links in HTML wit
   const page = pages.find((page) => page.path === '/inwestycje/pisarzowice-etap-ii');
   assert.ok(page, 'The investment must be part of public page verification');
   const main = page.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  for (const fact of ['Pisarzowicach', 'koło Bielska-Białej', '830 000 zł', '135 m²', '650 m²', 'Pompa ciepła', '4 pokoje', '3 sypialnie', '2 łazienki', 'Etap II w trakcie realizacji', 'Wizualizacja otoczenia']) {
+  for (const fact of ['Pisarzowicach', 'koło Bielska-Białej', 'Pompa ciepła', '3 sypialnie', '2 łazienki']) {
     assert.ok(main.includes(fact), fact);
   }
   assert.doesNotMatch(main, /Okręgow|sprzedany|remont/i);
-  assert.match(main, /id="plans-title"[^>]*>Układ pomieszczeń<\/h2>/);
+  assert.match(main, /id="plans-title"[^>]*>Układ pomieszczeń projektu<\/h2>/);
   assert.match(main, /<h3[^>]*>Parter<\/h3>/);
   assert.match(main, /<h3[^>]*>Poddasze<\/h3>/);
   assert.doesNotMatch(main, /Joanna Srokosz|Piotr Pezda|Źródło: dokumentacja|Uproszczone schematy|Wybierz zdjęcie/);
@@ -118,7 +161,6 @@ test('investment exposes facts, project plans and usable image links in HTML wit
     'https://www.investdom.com.pl/domy-na-sprzedaz-bielsko',
     'https://www.investdom.com.pl/inwestycje/pisarzowice-etap-ii',
   ]);
-  assert.match(main, /href="\/#kontakt"[^>]*>\s*Umów się na oglądanie/);
 });
 
 test('business JSON-LD describes the confirmed builder without unsupported claims', () => {
@@ -129,6 +171,8 @@ test('business JSON-LD describes the confirmed builder without unsupported claim
     assert.equal(business['@type'], 'HomeAndConstructionBusiness');
     assert.equal(business.url, 'https://www.investdom.com.pl/');
     assert.equal(business.telephone, '+48571328993');
+    assert.equal(business.email, 'kontakt@investdom.com.pl');
+    assert.equal(business.legalName, 'FIRMA USŁUGOWA INVEST DOM Andrzej Paduch');
     assert.equal(business.address.streetAddress, 'ul. Do lasu 25');
     for (const key of ['geo', 'priceRange', 'serviceType', 'aggregateRating', 'review']) assert.equal(business[key], undefined, key);
     assert.ok(!business.areaServed.some((area) => area.name === 'powiat czechowicki'));

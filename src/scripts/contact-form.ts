@@ -7,6 +7,27 @@ export function setupContactForm() {
   if (!form || !status || !submit || form.dataset.contactEnhanced === 'true') return;
   form.dataset.contactEnhanced = 'true';
   let sending = false;
+  const subject = form.querySelector<HTMLSelectElement>('#subject-select');
+  const build = form.querySelector<HTMLFieldSetElement>('[data-contact-build]');
+  const viewing = form.querySelector<HTMLFieldSetElement>('[data-contact-viewing]');
+  const locality = form.querySelector<HTMLInputElement>('#locality');
+  const scope = form.querySelector<HTMLInputElement>('#scope');
+  const updateFields = () => {
+    if (build) build.hidden = build.disabled = subject?.value !== 'budowa';
+    if (viewing) viewing.hidden = viewing.disabled = subject?.value !== 'ogladanie';
+    if (locality) locality.required = subject?.value === 'budowa';
+    if (scope) scope.required = subject?.value === 'budowa';
+  };
+  const params = new URLSearchParams(window.location.search);
+  const topic = params.get('temat');
+  if (subject && (topic === 'budowa' || topic === 'ogladanie')) {
+    subject.value = topic;
+    const input = form.querySelector<HTMLInputElement>(topic === 'budowa' ? '#project' : '#property');
+    const reference = params.get(topic === 'budowa' ? 'projekt' : 'nieruchomosc');
+    if (input && reference) input.value = reference.slice(0, input.maxLength);
+  }
+  subject?.addEventListener('change', updateFields);
+  updateFields();
 
   const showStatus = (message: string, kind: 'loading' | 'success' | 'error') => {
     status.textContent = message;
@@ -49,6 +70,7 @@ export function setupContactForm() {
       const result: unknown = await response.json().catch(() => null);
       if (response.ok && result && typeof result === 'object' && 'success' in result && result.success === true) {
         form.reset();
+        updateFields();
         showStatus(CONTACT_MESSAGES.success, 'success');
       } else {
         const message = result && typeof result === 'object' && 'error' in result && typeof result.error === 'string'

@@ -164,7 +164,7 @@ test('discovery contains an actual skill with matching frontmatter and digest', 
   assert.ok(resource.representativeQueries.length >= 2 && resource.representativeQueries.length <= 5);
   assert.equal(resource.data, undefined);
   assert.match(assets['/llms.txt'], /^# INVESTDOM\n/);
-  assert.match(assets['/agent-guide.md'], /kontakt@investdom\.pl/);
+  assert.match(assets['/agent-guide.md'], /\[kontakt@investdom\.com\.pl\]\(mailto:kontakt@investdom\.com\.pl\)/);
 });
 
 test('discovery generation uses trusted build origin and stays deterministic', async () => {

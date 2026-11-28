@@ -21,6 +21,7 @@ export function getBusinessSchema(site) {
     '@type': 'HomeAndConstructionBusiness',
     '@id': `${url}#organization`,
     name: company.name,
+    legalName: company.legalName,
     url,
     logo: new URL('/logo.png', site).href,
     image: new URL('/og-image.jpg', site).href,
