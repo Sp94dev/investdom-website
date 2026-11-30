@@ -7,7 +7,7 @@ import Footer from "../../components/layout/Footer.astro";
 import Container from "../../components/ui/Container.astro";
 import Button from "../../components/ui/Button.astro";
 import PropertySpecs from "../../components/ui/PropertySpecs.astro";
-import ConsentMap from "../../components/ui/ConsentMap.astro";
+import LocationMap from "../../components/ui/LocationMap.astro";
 import { company } from "../../data/company.mjs";
 import { contactHref } from "../../lib/contact";
 import { Picture, getImage } from "astro:assets";
@@ -34,10 +34,11 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
 
 const destination = '49.885714,19.135268';
 const routes = [
+  ['Żywiec', 'Żywca'],
   ['Bielsko-Biała', 'Bielska-Białej'],
-  ['Kozy', 'Kóz'],
-  ['Kęty', 'Kęt'],
-  ['Wilamowice', 'Wilamowic'],
+  ['Czechowice-Dziedzice', 'Czechowic-Dziedzic'],
+  ['Katowice', 'Katowic'],
+  ['Kraków', 'Krakowa'],
 ].map(([city, from]) => ({
   city,
   from,
@@ -149,7 +150,7 @@ const technology = ['Tradycyjna technologia murowana', 'Porotherm', 'Dachówka c
       <section aria-labelledby="location-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 mb-12">
         <h2 id="location-title" class="font-heading font-bold text-2xl text-navy-900 mb-4">Lokalizacja domów</h2>
         <p class="text-slate-600 mb-6">ul. Brzozowa, Pisarzowice, gm. Wilamowice, koło Bielska-Białej</p>
-        <ConsentMap />
+        <LocationMap lat={49.885714} lng={19.135268} label="ul. Brzozowa, Pisarzowice" />
         <ul class="flex flex-wrap gap-x-6 gap-y-2 mt-6">
           {routes.map((route) => (
             <li>

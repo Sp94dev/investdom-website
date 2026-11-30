@@ -21,12 +21,14 @@
     "@tailwindcss/vite": "^4.1.18",
     "@vercel/functions": "2.2.13",
     "astro": "^5.16.11",
+    "leaflet": "^1.9.4",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "vanilla-cookieconsent": "^3.3.0"
   },
   "devDependencies": {
-    "@astrojs/compiler": "2.13.0"
+    "@astrojs/compiler": "2.13.0",
+    "@types/leaflet": "^1.9.23"
   }
 }

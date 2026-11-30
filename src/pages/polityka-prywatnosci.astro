@@ -13,7 +13,7 @@ const address = `${company.address.streetAddress}, ${company.address.postalCode}
 
 <Layout
   title="Polityka prywatności | INVESTDOM"
-  description="Zasady przetwarzania danych osobowych w INVESTDOM: formularz kontaktowy, pliki cookies, Google Analytics, mapa Google i Twoje prawa."
+  description="Zasady przetwarzania danych osobowych w INVESTDOM: formularz kontaktowy, pliki cookies, Google Analytics, mapa OpenStreetMap i Twoje prawa."
 >
   <Header />
   <main class="pt-32 pb-16 bg-stone-50 min-h-screen">
@@ -74,7 +74,8 @@ const address = `${company.address.streetAddress}, ${company.address.postalCode}
           <ul class="list-disc pl-6 space-y-2">
             <li><strong class="text-slate-800">Vercel Inc.</strong> – hosting strony i jej działanie techniczne;</li>
             <li><strong class="text-slate-800">Resend</strong> – wysyłka wiadomości e-mail z formularza kontaktowego;</li>
-            <li><strong class="text-slate-800">Google LLC</strong> – Google Analytics 4 i mapa Google; dane trafiają do Google wyłącznie po wyrażeniu zgody (patrz pkt 6).</li>
+            <li><strong class="text-slate-800">Google LLC</strong> – Google Analytics 4; dane trafiają do Google wyłącznie po wyrażeniu zgody (patrz pkt 6).</li>
+            <li><strong class="text-slate-800">OpenStreetMap Foundation</strong> – kafelki mapy lokalizacji na stronie inwestycji; serwery OSM otrzymują adres IP przeglądarki, nie są ustawiane żadne pliki cookies.</li>
           </ul>
           <p>
             Dane nie są sprzedawane. Podmioty przetwarzające działają na podstawie umów powierzenia lub
@@ -85,7 +86,7 @@ const address = `${company.address.streetAddress}, ${company.address.postalCode}
         <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="transfer-title">
           <h2 id="transfer-title" class="font-heading font-bold text-2xl text-navy-900">4. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
           <p>
-            Dostawcy wymienieni w pkt 3 mają siedzibę lub infrastrukturę w Stanach Zjednoczonych. Dane mogą być tam przekazywane.
+            Vercel, Resend i Google mają siedzibę lub infrastrukturę w Stanach Zjednoczonych. Dane mogą być tam przekazywane.
             Opieramy się na decyzji Komisji Europejskiej stwierdzającej odpowiedni poziom ochrony w ramach
             EU-US Data Privacy Framework, o ile dany dostawca jest w tym programie certyfikowany.
           </p>
@@ -103,17 +104,12 @@ const address = `${company.address.streetAddress}, ${company.address.postalCode}
               (np. źródła ruchu i odwiedzane podstrony). Ładowane i ustawiane wyłącznie po zgodzie na kategorię „Statystyki (Google Analytics)”.
             </li>
             <li>
-              <strong class="text-slate-800">Mapa Google</strong> – po wczytaniu mapy dojazdu Google ustawia własne pliki cookies.
-              Mapa wczytuje się po zgodzie na kategorię „Mapy (Google Maps)” lub po kliknięciu przycisku „Pokaż mapę”.
-              Nazwy i okresy ważności tych plików określa Google.
-            </li>
-            <li>
               <strong class="text-slate-800">Zapis wyboru zgód</strong> (plik <code>cc_cookie</code>) – zapamiętuje, na co się zgodziłeś, przez 365 dni.
               Jest potrzebny, aby baner nie pojawiał się przy każdej wizycie.
             </li>
           </ul>
           <p>
-            Podstawą prawną stosowania cookies Google Analytics i Google Maps jest Twoja zgoda (art. 6 ust. 1 lit. a RODO
+            Podstawą prawną stosowania cookies Google Analytics jest Twoja zgoda (art. 6 ust. 1 lit. a RODO
             w związku z art. 399 ust. 1 Prawa komunikacji elektronicznej). Zapis wyboru zgód służy wyłącznie zapamiętaniu Twojej decyzji.
           </p>
           <p>

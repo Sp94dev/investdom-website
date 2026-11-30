@@ -2,7 +2,6 @@ import * as CookieConsent from 'vanilla-cookieconsent';
 
 // Consent Mode v2 (basic): nothing is sent to Google until the visitor accepts "Statystyki".
 const GA_ID = 'G-XDW3BJ5BJ9';
-const MAPS_EVENT = 'consent:maps';
 
 declare global {
   interface Window {
@@ -41,15 +40,8 @@ function loadAnalytics() {
   window.gtag('config', GA_ID);
 }
 
-function grantMaps() {
-  if (document.documentElement.dataset.consentMaps === 'true') return;
-  document.documentElement.dataset.consentMaps = 'true';
-  window.dispatchEvent(new Event(MAPS_EVENT));
-}
-
 function applyConsent() {
   if (CookieConsent.acceptedCategory('analytics')) loadAnalytics();
-  if (CookieConsent.acceptedCategory('maps')) grantMaps();
 }
 
 /** Sends a GA4 event only when analytics consent is accepted. No personal data should be passed. */
@@ -82,7 +74,6 @@ CookieConsent.run({
         cookies: [{ name: '_ga' }, { name: /^_ga_/ }],
       },
     },
-    maps: {},
   },
   language: {
     default: 'pl',
@@ -92,7 +83,7 @@ CookieConsent.run({
           label: 'Zgoda na pliki cookies',
           title: 'Ta strona używa plików cookies',
           description:
-            'Używamy statystyk Google Analytics i osadzamy mapę Google. Obie usługi wczytujemy dopiero po Twojej zgodzie. Szczegóły znajdziesz w <a href="/polityka-prywatnosci" class="underline">polityce prywatności</a>.',
+            'Używamy statystyk Google Analytics. Wczytujemy je dopiero po Twojej zgodzie. Szczegóły znajdziesz w <a href="/polityka-prywatnosci" class="underline">polityce prywatności</a>.',
           acceptAllBtn: 'Akceptuję',
           acceptNecessaryBtn: 'Odrzucam',
           showPreferencesBtn: 'Ustawienia',
@@ -123,12 +114,6 @@ CookieConsent.run({
               linkedCategory: 'analytics',
             },
             {
-              title: 'Mapy (Google Maps)',
-              description:
-                'Mapa dojazdu pochodzi od Google, która ustawia własne pliki cookies. Mapę wczytujemy po zgodzie albo po kliknięciu „Pokaż mapę”.',
-              linkedCategory: 'maps',
-            },
-            {
               title: 'Więcej informacji',
               description:
                 'Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci" class="underline">polityka prywatności</a>.',
@@ -143,13 +128,12 @@ CookieConsent.run({
   },
   onChange: ({ changedCategories }) => {
     const analyticsRevoked = changedCategories.includes('analytics') && !CookieConsent.acceptedCategory('analytics');
-    const mapsRevoked = changedCategories.includes('maps') && !CookieConsent.acceptedCategory('maps');
 
     if (analyticsRevoked) {
       window.gtag('consent', 'update', { analytics_storage: 'denied' });
     }
-    // Scripts and iframes that already ran cannot be unloaded, so reload to drop them.
-    if ((analyticsRevoked && analyticsLoaded) || (mapsRevoked && document.documentElement.dataset.consentMaps === 'true')) {
+    // A script that already ran cannot be unloaded, so reload to drop it.
+    if (analyticsRevoked && analyticsLoaded) {
       location.reload();
       return;
     }
