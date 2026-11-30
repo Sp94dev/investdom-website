@@ -12,7 +12,6 @@ import { company } from "../../data/company.mjs";
 import { contactHref } from "../../lib/contact";
 import { Picture, getImage } from "astro:assets";
 import { properties, investmentStatus } from "../../data/properties";
-import { PHOTO_DISCLAIMER } from "../../data/property-media";
 import { getCanonicalUrl } from "../../lib/seo.mjs";
 
 const property = properties.find((item) => item.id === 'pisarzowice-etap-ii');
@@ -46,7 +45,6 @@ const routes = [
 }));
 const constructionScope = ['Ogrzewanie (pompa ciepła)', 'Tynki', 'Wylewki', 'Instalacje', 'Okna', 'Drzwi', 'Brama garażowa', 'Ogrodzenie'];
 const technology = ['Tradycyjna technologia murowana', 'Porotherm', 'Dachówka ceramiczna'];
-const photoNoteClass = "absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-900/90 px-2 py-1 text-xs leading-snug text-white";
 ---
 
 <Layout
@@ -74,7 +72,6 @@ const photoNoteClass = "absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-90
         <div class="grid lg:grid-cols-2">
           <div class="relative self-start lg:self-center">
             <Picture src={property.image} alt={property.imageAlt} widths={[400, 640, 960, 1280, 1600]} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" formats={["avif", "webp"]} fallbackFormat="webp" quality={55} loading="eager" fetchpriority="high" class="w-full h-auto" />
-            <p class={photoNoteClass}>{PHOTO_DISCLAIMER}</p>
           </div>
           <div class="p-6 md:p-10">
             <p class="text-sm font-medium text-navy-900 mb-4">{property.stage}</p>
@@ -97,7 +94,6 @@ const photoNoteClass = "absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-90
 
       <section aria-labelledby="gallery-title" class="mb-12">
         <h2 id="gallery-title" class="font-heading font-bold text-3xl text-navy-900 mb-4">Zdjęcia domu</h2>
-        <p class="mb-6 rounded-xl bg-white border border-stone-200 px-4 py-3 text-sm text-slate-600">{PHOTO_DISCLAIMER}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {gallery.map((photo) => (
             <figure class="bg-white rounded-2xl border border-stone-200 overflow-hidden">

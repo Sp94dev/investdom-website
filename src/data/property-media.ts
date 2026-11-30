@@ -34,7 +34,6 @@ const planColors = {
 };
 
 // Visible caption required next to every house photo (spec R16).
-export const PHOTO_DISCLAIMER = 'Zdjęcia poglądowe: dom wybudowany według tego samego projektu w innej lokalizacji. Oferowany dom jest w budowie.';
 
 // Owner-approved edited view; the surroundings include visualized changes.
 export const propertyPhoto = {
