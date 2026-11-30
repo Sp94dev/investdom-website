@@ -23,5 +23,16 @@ export const company = {
     addressRegion: 'śląskie',
     addressCountry: 'PL',
   },
-  citiesServed: ['Bielsko-Biała', 'Czechowice-Dziedzice', 'Żywiec', 'Cieszyn', 'Szczyrk'],
+  citiesServed: [
+    // Bielsko-Biała i dzielnice, gminy ościenne
+    'Bielsko-Biała', 'Hałcnów', 'Komorowice', 'Wapienica', 'Lipnik', 'Mikuszowice',
+    'Pisarzowice', 'Kozy', 'Wilamowice', 'Kęty', 'Porąbka', 'Czaniec', 'Bujaków',
+    'Jaworze', 'Jasienica', 'Mazańcowice', 'Rudzica', 'Wilkowice', 'Bystra', 'Meszna',
+    'Buczkowice', 'Rybarzowice', 'Szczyrk', 'Bestwina', 'Kaniów', 'Janowice',
+    // Żywiec i okolice
+    'Żywiec', 'Łodygowice', 'Lipowa', 'Radziechowy', 'Wieprz', 'Gilowice', 'Świnna', 'Łękawica', 'Czernichów',
+    // Czechowice-Dziedzice i okolice
+    'Czechowice-Dziedzice', 'Ligota', 'Bronów', 'Zabrzeg', 'Goczałkowice-Zdrój', 'Chybie', 'Strumień', 'Pszczyna',
+    'Cieszyn',
+  ],
 };

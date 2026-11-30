@@ -32,7 +32,7 @@ export function getBusinessSchema(site) {
     foundingDate: company.foundingDate,
     sameAs: [company.googleBusinessProfile],
     address: { '@type': 'PostalAddress', ...company.address },
-    areaServed: company.citiesServed.map((name) => ({ '@type': 'City', name })),
+    areaServed: company.citiesServed.map((name) => ({ '@type': 'Place', name })),
   };
 }
 
@@ -63,7 +63,7 @@ export function getServiceSchema(site) {
     description: 'Budowa domów jednorodzinnych w Bielsku-Białej i okolicach: od fundamentów przez stan surowy i deweloperski po wykończenie pod klucz.',
     url,
     provider: { '@id': `${getCanonicalUrl('/', site)}#organization` },
-    areaServed: company.citiesServed.map((name) => ({ '@type': 'City', name })),
+    areaServed: company.citiesServed.map((name) => ({ '@type': 'Place', name })),
   };
 }
 
