@@ -6,6 +6,7 @@ import { company } from "../../data/company.mjs";
 import { contactHref } from "../../lib/contact";
 import { Picture } from 'astro:assets';
 import { properties } from '../../data/properties';
+import { PHOTO_DISCLAIMER } from '../../data/property-media';
 ---
 
 <section id="domy" class="py-24 bg-stone-50">
@@ -53,6 +54,7 @@ import { properties } from '../../data/properties';
                   Na sprzedaż
                 </span>
               </div>
+              <p class="absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-900/90 px-2 py-1 text-xs leading-snug text-white">{PHOTO_DISCLAIMER}</p>
             </div>
 
             <!-- Content -->
@@ -75,7 +77,8 @@ import { properties } from '../../data/properties';
               <!-- Price -->
               <div class="mb-6 pb-6 border-b border-stone-100">
                 <span class="text-slate-500 text-sm">Cena</span>
-                <p class="font-heading font-bold text-3xl text-navy-900 mb-3">{property.price}</p>
+                <p class="font-heading font-bold text-3xl text-navy-900 mb-1">{property.price}</p>
+                <p class="text-sm text-slate-600 mb-3">{property.priceScope}</p>
                 <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", property.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
               </div>
 

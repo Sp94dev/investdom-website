@@ -7,10 +7,12 @@ import Footer from "../../components/layout/Footer.astro";
 import Container from "../../components/ui/Container.astro";
 import Button from "../../components/ui/Button.astro";
 import PropertySpecs from "../../components/ui/PropertySpecs.astro";
+import ConsentMap from "../../components/ui/ConsentMap.astro";
 import { company } from "../../data/company.mjs";
 import { contactHref } from "../../lib/contact";
 import { Picture, getImage } from "astro:assets";
-import { properties } from "../../data/properties";
+import { properties, investmentStatus } from "../../data/properties";
+import { PHOTO_DISCLAIMER } from "../../data/property-media";
 import { getCanonicalUrl } from "../../lib/seo.mjs";
 
 const property = properties.find((item) => item.id === 'pisarzowice-etap-ii');
@@ -18,7 +20,7 @@ if (!property || !Astro.site) throw new Error('Investment and canonical site mus
 const breadcrumbs = [
   { name: 'Strona główna', href: '/' },
   { name: 'Domy na sprzedaż', href: '/domy-na-sprzedaz-bielsko' },
-  { name: 'Pisarzowice — etap II', href: property.href },
+  { name: 'Pisarzowice, ul. Brzozowa', href: property.href },
 ];
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -30,11 +32,26 @@ const breadcrumbSchema = {
 const gallery = await Promise.all(property.gallery.map(async (photo) => ({
   ...photo, full: await getImage({ src: photo.image, width: 2000, format: 'webp', quality: 85 }),
 })));
+
+const destination = '49.885714,19.135268';
+const routes = [
+  ['Bielsko-Biała', 'Bielska-Białej'],
+  ['Kozy', 'Kóz'],
+  ['Kęty', 'Kęt'],
+  ['Wilamowice', 'Wilamowic'],
+].map(([city, from]) => ({
+  city,
+  from,
+  href: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(city)}&destination=${destination}`,
+}));
+const constructionScope = ['Ogrzewanie (pompa ciepła)', 'Tynki', 'Wylewki', 'Instalacje', 'Okna', 'Drzwi', 'Brama garażowa', 'Ogrodzenie'];
+const technology = ['Tradycyjna technologia murowana', 'Porotherm', 'Dachówka ceramiczna'];
+const photoNoteClass = "absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-900/90 px-2 py-1 text-xs leading-snug text-white";
 ---
 
 <Layout
-  title={`Dom na sprzedaż Pisarzowice — ${property.size}, etap II | INVESTDOM`}
-  description={`Dom wolnostojący w Pisarzowicach koło Bielska-Białej: ${property.size}, działka ${property.plot}, ${property.price}. Zdjęcia, układ pomieszczeń i kontakt w sprawie oglądania.`}
+  title="Domy na sprzedaż w Pisarzowicach, ul. Brzozowa | INVESTDOM"
+  description={`Dom na sprzedaż w Pisarzowicach koło Bielska-Białej: ${property.size}, działka ${property.plot}, ${property.price} ${property.priceScope}. Zapytaj o oglądanie.`}
   structuredData={[breadcrumbSchema]}
 >
   <Header />
@@ -57,26 +74,30 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
         <div class="grid lg:grid-cols-2">
           <div class="relative self-start lg:self-center">
             <Picture src={property.image} alt={property.imageAlt} widths={[400, 640, 960, 1280, 1600]} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" formats={["avif", "webp"]} fallbackFormat="webp" quality={55} loading="eager" fetchpriority="high" class="w-full h-auto" />
+            <p class={photoNoteClass}>{PHOTO_DISCLAIMER}</p>
           </div>
           <div class="p-6 md:p-10">
             <p class="text-sm font-medium text-navy-900 mb-4">{property.stage}</p>
-            <h1 id="investment-title" class="font-heading font-bold text-3xl md:text-4xl text-navy-900 mb-6 leading-tight">Dom na sprzedaż w Pisarzowicach — etap II</h1>
+            <h1 id="investment-title" class="font-heading font-bold text-3xl md:text-4xl text-navy-900 mb-6 leading-tight">Domy na sprzedaż w Pisarzowicach, ul. Brzozowa</h1>
             <div class="text-slate-600 mb-6 space-y-3">
               {property.description.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
+              <p><span class="font-medium text-navy-900">Stan inwestycji:</span> {investmentStatus}</p>
             </div>
             <PropertySpecs size={property.size} plot={property.plot} rooms={property.rooms} status={property.status} />
             <ul class="flex flex-wrap gap-2 mb-6">
               {property.features.map((feature) => <li class="px-3 py-1.5 bg-navy-900/5 text-navy-900 text-sm rounded-full">{feature}</li>)}
             </ul>
             <p class="text-slate-600 text-sm">Cena</p>
-            <p class="font-heading font-bold text-3xl text-navy-900 mb-6">{property.price}</p>
+            <p class="font-heading font-bold text-3xl text-navy-900 mb-6">{property.price} <span class="text-lg font-medium">{property.priceScope}</span></p>
             <div class="flex flex-wrap items-center gap-4"><Button href={contactHref("ogladanie", property.title)}>Umów oglądanie</Button><a href={`tel:${company.telephone}`} class="text-navy-900 underline underline-offset-4">{company.telephoneDisplay}</a></div>
+            <p class="mt-6 text-xs leading-relaxed text-slate-500">Oferta ma charakter informacyjny i nie stanowi oferty w rozumieniu art. 66 Kodeksu cywilnego. Termin realizacji jest planowany. Szczegóły ustalamy indywidualnie.</p>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="gallery-title" class="mb-12">
         <h2 id="gallery-title" class="font-heading font-bold text-3xl text-navy-900 mb-4">Zdjęcia domu</h2>
+        <p class="mb-6 rounded-xl bg-white border border-stone-200 px-4 py-3 text-sm text-slate-600">{PHOTO_DISCLAIMER}</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {gallery.map((photo) => (
             <figure class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
@@ -112,6 +133,34 @@ const gallery = await Promise.all(property.gallery.map(async (photo) => ({
             </figure>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="scope-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 mb-12">
+        <h2 id="scope-title" class="font-heading font-bold text-2xl text-navy-900 mb-4">Co obejmuje cena</h2>
+        <p class="text-slate-600 mb-6">Cena {property.price} dotyczy stanu deweloperskiego. Zakres obejmuje:</p>
+        <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-3 list-disc pl-6 text-slate-600">
+          {constructionScope.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="technology-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 mb-12">
+        <h2 id="technology-title" class="font-heading font-bold text-2xl text-navy-900 mb-4">Technologia</h2>
+        <ul class="list-disc pl-6 space-y-2 text-slate-600">
+          {technology.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="location-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 mb-12">
+        <h2 id="location-title" class="font-heading font-bold text-2xl text-navy-900 mb-4">Lokalizacja domów</h2>
+        <p class="text-slate-600 mb-6">ul. Brzozowa, Pisarzowice, gm. Wilamowice, koło Bielska-Białej</p>
+        <ConsentMap />
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 mt-6">
+          {routes.map((route) => (
+            <li>
+              <a href={route.href} target="_blank" rel="noopener" class="inline-block py-2 text-navy-900 underline underline-offset-4">Wyznacz trasę z {route.from}<span class="sr-only"> (otwiera się w nowej karcie)</span></a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="contact-title" class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200">

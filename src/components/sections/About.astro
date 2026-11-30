@@ -6,6 +6,7 @@ import aboutImage from "../../assets/images/pisarzowice/IMG_3321.jpg";
 import { contactHref } from "../../lib/contact";
 import { company } from "../../data/company.mjs";
 import { properties } from "../../data/properties";
+import { PHOTO_DISCLAIMER } from "../../data/property-media";
 
 const property = properties.find((item) => item.id === "pisarzowice-etap-ii")!;
 
@@ -51,7 +52,7 @@ const features = [
       <div class="relative rounded-2xl overflow-hidden shadow-2xl">
         <Picture
           src={aboutImage}
-          alt="Elewacja domu INVESTDOM w Pisarzowicach z wyjściem na taras"
+          alt="Elewacja domu jednorodzinnego z wyjściem na taras"
           class="w-full h-auto max-h-[400px] object-cover object-[75%_center]"
           pictureAttributes={{ class: "contents" }}
           width={800}
@@ -68,6 +69,7 @@ const features = [
           class="absolute inset-0 bg-gradient-to-t from-navy-900/40 via-transparent to-transparent"
         >
         </div>
+        <p class="absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-900/90 px-2 py-1 text-xs leading-snug text-white">{PHOTO_DISCLAIMER}</p>
       </div>
 
       <!-- Text Content -->
@@ -77,8 +79,8 @@ const features = [
           w mieście i okolicznych miejscowościach. Osobą kontaktową w sprawie zapytań jest {company.contactPerson}.
         </p>
         <p class="text-lg text-slate-600 leading-relaxed">
-          Nasza inwestycja w Pisarzowicach obejmuje dom o powierzchni {property.size},
-          gotowy w stanie deweloperskim. Zdjęcie przedstawia jego elewację i wyjście na taras.
+          Nasza inwestycja w Pisarzowicach obejmuje dom o powierzchni {property.size}.
+          Obecny stan: {property.status.toLowerCase()}. {property.stage}.
           <a href={property.href} class="text-navy-900 underline underline-offset-4">Poznaj dom w Pisarzowicach</a>.
         </p>
       </div>

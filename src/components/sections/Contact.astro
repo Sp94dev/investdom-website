@@ -127,10 +127,11 @@ import { CONTACT_LIMITS, CONTACT_SUBJECTS, PHONE_PATTERN } from "../../lib/conta
             </div>
             <div>
               <p class="text-stone-300 text-sm uppercase tracking-wider mb-1">
-                Biuro
+                Adres biura
               </p>
               <p class="text-lg text-white">{company.address.streetAddress}</p>
               <p class="text-stone-300">{company.address.postalCode} {company.address.addressLocality}</p>
+              <p class="text-stone-300 text-sm mt-2">{company.legalName}, NIP {company.nip}, REGON {company.regon}</p>
             </div>
           </div>
           <p><a href={company.googleBusinessProfile} target="_blank" rel="noopener noreferrer" class="text-white underline hover:text-sky-300">Profil Firmy w Google</a></p>

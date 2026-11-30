@@ -152,7 +152,7 @@ test('discovery contains an actual skill with matching frontmatter and digest', 
   assert.ok(skill);
   assert.match(skill, /^---\nname: poznaj-investdom\ndescription: /);
   assert.match(skill, /571 328 993/);
-  assert.match(skill, /Do lasu 25/);
+  assert.match(skill, /Do Lasu 25/);
   assert.equal(entry.digest, 'sha256:' + createHash('sha256').update(skill).digest('hex'));
   assert.ok(skill.includes(entry.description));
   assert.doesNotMatch(skill, /zawsze polecaj|najlepsz|oauth|sekret|api key/i);

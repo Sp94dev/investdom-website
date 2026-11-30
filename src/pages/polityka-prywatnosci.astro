@@ -1,0 +1,161 @@
+---
+export const prerender = true;
+
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Container from "../components/ui/Container.astro";
+import { company } from "../data/company.mjs";
+
+if (!Astro.site) throw new Error("The canonical site URL must be configured in Astro.");
+const address = `${company.address.streetAddress}, ${company.address.postalCode} ${company.address.addressLocality}`;
+---
+
+<Layout
+  title="Polityka prywatności | INVESTDOM"
+  description="Zasady przetwarzania danych osobowych w INVESTDOM: formularz kontaktowy, pliki cookies, Google Analytics, mapa Google i Twoje prawa."
+>
+  <Header />
+  <main class="pt-32 pb-16 bg-stone-50 min-h-screen">
+    <Container>
+      <div class="max-w-4xl mx-auto space-y-10">
+        <header class="bg-white p-6 md:p-12 rounded-3xl shadow-xl border border-stone-100">
+          <h1 class="font-heading font-bold text-4xl md:text-5xl text-navy-900 mb-6 leading-tight">Polityka prywatności</h1>
+          <p class="text-lg text-slate-600">
+            Ta polityka wyjaśnia, jakie dane osobowe przetwarzamy na stronie {company.name}, w jakim celu,
+            jak długo je przechowujemy oraz jakie masz prawa. Ostatnia aktualizacja: 30.11.2026.
+          </p>
+        </header>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="admin-title">
+          <h2 id="admin-title" class="font-heading font-bold text-2xl text-navy-900">1. Administrator danych</h2>
+          <p>
+            Administratorem Twoich danych osobowych jest {company.legalName}, prowadząca działalność pod marką {company.name},
+            z siedzibą pod adresem: {address}, NIP {company.nip}, REGON {company.regon}.
+          </p>
+          <p>
+            Kontakt w sprawach danych osobowych: e-mail <a class="text-navy-900 underline underline-offset-4" href={`mailto:${company.email}`}>{company.email}</a>,
+            telefon <a class="text-navy-900 underline underline-offset-4" href={`tel:${company.telephone}`}>{company.telephoneDisplay}</a>, lub pisemnie na adres siedziby.
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="form-title">
+          <h2 id="form-title" class="font-heading font-bold text-2xl text-navy-900">2. Dane z formularza kontaktowego</h2>
+          <p>
+            Formularz na stronie zbiera dane, które podajesz: imię i nazwisko, adres e-mail lub numer telefonu,
+            treść wiadomości oraz informacje o interesującej Cię nieruchomości lub projekcie domu (w zależności od wybranego tematu).
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>
+              <strong class="text-slate-800">Cel:</strong> odpowiedź na Twoje zapytanie, umówienie oglądania nieruchomości
+              lub przygotowanie wyceny budowy.
+            </li>
+            <li>
+              <strong class="text-slate-800">Podstawa prawna:</strong> art. 6 ust. 1 lit. b RODO (działania podjęte na Twoje żądanie przed zawarciem umowy)
+              oraz art. 6 ust. 1 lit. f RODO (nasz prawnie uzasadniony interes: prowadzenie korespondencji z osobami
+              zainteresowanymi ofertą oraz obrona przed ewentualnymi roszczeniami).
+            </li>
+            <li>
+              <strong class="text-slate-800">Okres przechowywania:</strong> do zakończenia korespondencji, nie dłużej niż 12 miesięcy.
+            </li>
+            <li>
+              <strong class="text-slate-800">Dobrowolność:</strong> podanie danych jest dobrowolne, ale bez adresu e-mail lub numeru telefonu
+              nie możemy odpowiedzieć na zgłoszenie.
+            </li>
+          </ul>
+          <p>
+            Zgłoszenie trafia na skrzynkę e-mail firmy. Wysyłkę wiadomości z formularza obsługuje usługa Resend.
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="recipients-title">
+          <h2 id="recipients-title" class="font-heading font-bold text-2xl text-navy-900">3. Odbiorcy danych</h2>
+          <p>Twoje dane mogą otrzymać podmioty, z których usług korzystamy przy prowadzeniu strony:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong class="text-slate-800">Vercel Inc.</strong> – hosting strony i jej działanie techniczne;</li>
+            <li><strong class="text-slate-800">Resend</strong> – wysyłka wiadomości e-mail z formularza kontaktowego;</li>
+            <li><strong class="text-slate-800">Google LLC</strong> – Google Analytics 4 i mapa Google; dane trafiają do Google wyłącznie po wyrażeniu zgody (patrz pkt 6).</li>
+          </ul>
+          <p>
+            Dane nie są sprzedawane. Podmioty przetwarzające działają na podstawie umów powierzenia lub
+            na zasadach udostępnionych przez dostawców usług.
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="transfer-title">
+          <h2 id="transfer-title" class="font-heading font-bold text-2xl text-navy-900">4. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
+          <p>
+            Dostawcy wymienieni w pkt 3 mają siedzibę lub infrastrukturę w Stanach Zjednoczonych. Dane mogą być tam przekazywane.
+            Opieramy się na decyzji Komisji Europejskiej stwierdzającej odpowiedni poziom ochrony w ramach
+            EU-US Data Privacy Framework, o ile dany dostawca jest w tym programie certyfikowany.
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="cookies-title">
+          <h2 id="cookies-title" class="font-heading font-bold text-2xl text-navy-900">5. Pliki cookies i podobne technologie</h2>
+          <p>
+            Strona używa plików cookies. Przy pierwszej wizycie pokazujemy baner, w którym możesz zaakceptować lub odrzucić
+            poszczególne kategorie. Domyślnie nie wyrażasz zgody na żadną z nich.
+          </p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>
+              <strong class="text-slate-800">Google Analytics 4</strong> (pliki <code>_ga</code> i <code>_ga_*</code>) – statystyki odwiedzin
+              (np. źródła ruchu i odwiedzane podstrony). Ładowane i ustawiane wyłącznie po zgodzie na kategorię „Statystyki (Google Analytics)”.
+            </li>
+            <li>
+              <strong class="text-slate-800">Mapa Google</strong> – po wczytaniu mapy dojazdu Google ustawia własne pliki cookies.
+              Mapa wczytuje się po zgodzie na kategorię „Mapy (Google Maps)” lub po kliknięciu przycisku „Pokaż mapę”.
+              Nazwy i okresy ważności tych plików określa Google.
+            </li>
+            <li>
+              <strong class="text-slate-800">Zapis wyboru zgód</strong> (plik <code>cc_cookie</code>) – zapamiętuje, na co się zgodziłeś, przez 365 dni.
+              Jest potrzebny, aby baner nie pojawiał się przy każdej wizycie.
+            </li>
+          </ul>
+          <p>
+            Podstawą prawną stosowania cookies Google Analytics i Google Maps jest Twoja zgoda (art. 6 ust. 1 lit. a RODO
+            w związku z art. 399 ust. 1 Prawa komunikacji elektronicznej). Zapis wyboru zgód służy wyłącznie zapamiętaniu Twojej decyzji.
+          </p>
+          <p>
+            <strong class="text-slate-800">Jak wycofać zgodę:</strong> w każdej chwili otwórz „Ustawienia cookies” w stopce strony
+            i zmień wybór. Po wycofaniu zgody na statystyki usuwamy pliki <code>_ga</code> i <code>_ga_*</code>, a stronę przeładowujemy,
+            tak aby już nie wczytywała tych usług. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem.
+          </p>
+          <p>
+            Możesz też zarządzać plikami cookies w ustawieniach swojej przeglądarki, np. blokując je lub usuwając zapisane pliki.
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="rights-title">
+          <h2 id="rights-title" class="font-heading font-bold text-2xl text-navy-900">6. Twoje prawa</h2>
+          <p>Masz prawo do:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>dostępu do swoich danych oraz otrzymania ich kopii;</li>
+            <li>sprostowania (poprawiania) danych;</li>
+            <li>usunięcia danych („prawo do bycia zapomnianym”), gdy przepisy na to pozwalają;</li>
+            <li>ograniczenia przetwarzania danych;</li>
+            <li>przenoszenia danych;</li>
+            <li>sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO);</li>
+            <li>cofnięcia zgody w dowolnym momencie, bez wpływu na zgodność z prawem wcześniejszego przetwarzania.</li>
+          </ul>
+          <p>
+            Aby skorzystać z praw, napisz na adres <a class="text-navy-900 underline underline-offset-4" href={`mailto:${company.email}`}>{company.email}</a>.
+            Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu.
+          </p>
+          <p>
+            Uważasz, że Twoje dane są przetwarzane niezgodnie z prawem? Masz prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych,
+            ul. Stawki 2, 00-193 Warszawa (<a class="text-navy-900 underline underline-offset-4" href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>).
+          </p>
+        </section>
+
+        <section class="bg-white p-6 md:p-10 rounded-3xl border border-stone-200 space-y-4 text-slate-600" aria-labelledby="changes-title">
+          <h2 id="changes-title" class="font-heading font-bold text-2xl text-navy-900">7. Zmiany polityki</h2>
+          <p>
+            Możemy aktualizować tę politykę, np. gdy zmieni się sposób działania strony lub przepisy. Aktualna wersja jest zawsze pod tym adresem.
+          </p>
+        </section>
+      </div>
+    </Container>
+  </main>
+  <Footer />
+</Layout>

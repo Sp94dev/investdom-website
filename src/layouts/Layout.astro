@@ -3,7 +3,8 @@ import "@fontsource/montserrat/700.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "../styles/global.css";
-import { getCanonicalUrl, getBusinessSchema, serializeJsonLd } from "../lib/seo.mjs";
+import "vanilla-cookieconsent/dist/cookieconsent.css";
+import { getCanonicalUrl, getBusinessSchema, getWebSiteSchema, serializeJsonLd } from "../lib/seo.mjs";
 import { company } from "../data/company.mjs";
 import { getMarkdownPath } from "../lib/agent-representation.mjs";
 
@@ -19,7 +20,7 @@ if (!site) throw new Error("The canonical site URL must be configured in Astro."
 const siteUrl = site.origin;
 const {
   title = "INVESTDOM - Budowa Domów Bielsko-Biała",
-  description = "Budujemy domy w Bielsku-Białej i okolicach. Stan surowy, deweloperski i pod klucz. Mamy też dom na sprzedaż w Pisarzowicach.",
+  description = "Domy na sprzedaż w Pisarzowicach koło Bielska-Białej oraz budowa domów na zlecenie: stan surowy, deweloperski i pod klucz.",
   ogImage = "/og-image.jpg",
   structuredData = [],
 } = Astro.props;
@@ -112,11 +113,11 @@ const markdownPath = getMarkdownPath(Astro.url.pathname);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}${ogImage}`} />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="INVESTDOM - Budowa Domów Bielsko-Biała"
+      content="INVESTDOM — Domy na sprzedaż, budowa domów, Bielsko-Biała"
     />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="INVESTDOM" />
@@ -143,30 +144,62 @@ const markdownPath = getMarkdownPath(Astro.url.pathname);
     <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
     <meta
       name="twitter:image:alt"
-      content="INVESTDOM - Budowa Domów Bielsko-Biała"
+      content="INVESTDOM — Domy na sprzedaż, budowa domów, Bielsko-Biała"
     />
 
     <!-- Schema.org: rendered with the page, using only verified site data. -->
-    {[getBusinessSchema(site), ...structuredData].map((schema) => (
+    {[getBusinessSchema(site), getWebSiteSchema(site), ...structuredData].map((schema) => (
       <script type="application/ld+json" is:inline set:html={serializeJsonLd(schema)} />
     ))}
 
-    <!-- Google Analytics (via Partytown) -->
-    <script
-      type="text/partytown"
-      src="https://www.googletagmanager.com/gtag/js?id=G-XDW3BJ5BJ9"></script>
-    <script type="text/partytown">
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+    <!-- Cookie consent banner colours follow the site palette. -->
+    <style is:global>
+      :root {
+        --cc-font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --cc-bg: #ffffff;
+        --cc-primary-color: #1e293b;
+        --cc-secondary-color: #475569;
+        --cc-btn-primary-bg: #1a3b5d;
+        --cc-btn-primary-color: #ffffff;
+        --cc-btn-primary-border-color: #1a3b5d;
+        --cc-btn-primary-hover-bg: #234970;
+        --cc-btn-primary-hover-border-color: #234970;
+        --cc-btn-primary-hover-color: #ffffff;
+        --cc-btn-secondary-bg: #ffffff;
+        --cc-btn-secondary-color: #1a3b5d;
+        --cc-btn-secondary-border-color: #1a3b5d;
+        --cc-btn-secondary-hover-bg: #eef4f8;
+        --cc-btn-secondary-hover-color: #1a3b5d;
+        --cc-btn-secondary-hover-border-color: #1a3b5d;
+        --cc-btn-border-radius: 2px;
+        --cc-modal-border-radius: 1rem;
+        --cc-link-color: #1a3b5d;
+        --cc-separator-border-color: #e7e5e4;
+        --cc-cookie-category-block-bg: #fafaf9;
+        --cc-cookie-category-block-border: #e7e5e4;
+        --cc-cookie-category-block-hover-bg: #f5f5f4;
+        --cc-cookie-category-block-hover-border: #d6d3d1;
+        --cc-cookie-category-expanded-block-bg: #f5f5f4;
+        --cc-cookie-category-expanded-block-hover-bg: #eef4f8;
+        --cc-section-category-border: #e7e5e4;
+        --cc-toggle-on-bg: #1a3b5d;
+        --cc-toggle-on-knob-bg: #ffffff;
+        --cc-toggle-readonly-bg: #78716c;
+        --cc-toggle-readonly-knob-bg: #ffffff;
+        --cc-toggle-off-bg: #d6d3d1;
+        --cc-toggle-off-knob-bg: #ffffff;
+        --cc-footer-bg: #fafaf9;
+        --cc-footer-color: #475569;
+        --cc-footer-border-color: #e7e5e4;
       }
-      gtag("js", new Date());
-      gtag("config", "G-XDW3BJ5BJ9");
-    </script>
+    </style>
   </head>
   <body
     class="font-sans text-slate-800 bg-stone-50 antialiased selection:bg-navy-900 selection:text-white"
   >
     <slot />
+    <script>
+      import "../scripts/consent";
+    </script>
   </body>
 </html>

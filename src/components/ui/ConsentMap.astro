@@ -1,0 +1,44 @@
+<!-- Google Maps iframe is created only after the "Mapy" consent or an explicit click. No request goes to Google before that. -->
+<div class="rounded-2xl overflow-hidden border border-stone-200 bg-white" data-consent-map>
+  <div
+    data-map-placeholder
+    class="relative flex aspect-[4/3] md:aspect-[16/9] w-full flex-col items-center justify-center gap-4 bg-stone-100 p-6 text-center"
+  >
+    <p class="max-w-md text-sm text-slate-600">
+      Mapę dostarcza Google. Po jej wczytaniu Google ustawia własne pliki cookies. Mapa wczyta się po zgodzie
+      na kategorię „Mapy (Google Maps)” albo po kliknięciu przycisku.
+    </p>
+    <button
+      type="button"
+      data-map-load
+      class="inline-flex items-center justify-center rounded-sm bg-navy-900 px-6 py-3 text-base font-medium text-white transition-all duration-300 ease-out hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-900 focus:ring-offset-2"
+    >
+      Pokaż mapę
+    </button>
+  </div>
+</div>
+
+<script>
+  const MAP_SRC = 'https://www.google.com/maps?q=49.885714,19.135268&z=15&output=embed';
+  const MAPS_EVENT = 'consent:maps';
+
+  function renderMap(container: HTMLElement) {
+    if (container.querySelector('iframe')) return;
+    const frame = document.createElement('div');
+    frame.className = 'relative aspect-[4/3] md:aspect-[16/9] w-full';
+    const iframe = document.createElement('iframe');
+    iframe.src = MAP_SRC;
+    iframe.title = 'Mapa: ul. Brzozowa, Pisarzowice';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.className = 'absolute inset-0 h-full w-full border-0';
+    frame.appendChild(iframe);
+    container.replaceChildren(frame);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-consent-map]').forEach((container) => {
+    container.querySelector<HTMLButtonElement>('[data-map-load]')?.addEventListener('click', () => renderMap(container));
+    if (document.documentElement.dataset.consentMaps === 'true') renderMap(container);
+    window.addEventListener(MAPS_EVENT, () => renderMap(container));
+  });
+</script>

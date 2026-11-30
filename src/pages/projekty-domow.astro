@@ -8,6 +8,7 @@ import Container from "../components/ui/Container.astro";
 import { Picture } from "astro:assets";
 import { properties as projects } from "../data/properties";
 import { contactHref } from "../lib/contact";
+import { PHOTO_DISCLAIMER } from "../data/property-media";
 ---
 
 <Layout
@@ -56,6 +57,7 @@ import { contactHref } from "../lib/contact";
                   fetchpriority={index === 0 ? "high" : "auto"}
                   decoding="async"
                 />
+                <p class="absolute bottom-3 left-3 right-3 z-10 rounded bg-navy-900/90 px-2 py-1 text-[11px] leading-snug text-white">{PHOTO_DISCLAIMER}</p>
               </div>
 
               <div class="p-6">
