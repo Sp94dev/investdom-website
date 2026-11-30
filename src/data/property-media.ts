@@ -33,23 +33,25 @@ const planColors = {
   garage: '#d3dce5',
 };
 
+// Visible caption required next to every house photo (spec R16).
+
 // Owner-approved edited view; the surroundings include visualized changes.
 export const propertyPhoto = {
   image,
-  alt: 'Dom jednorodzinny w Pisarzowicach — wizualizacja otoczenia',
+  alt: 'Wizualizacja domu jednorodzinnego i otoczenia',
 };
 
-export const propertyListingPhoto = { image: garden, alt: 'Dom w Pisarzowicach widziany z ogrodu' };
+export const propertyListingPhoto = { image: garden, alt: 'Dom jednorodzinny widziany z ogrodu' };
 
-// Both original photo groups were confirmed as the offered house on 2026-10-20.
-// The garden varies between sessions; no claim that every photo shows today's surroundings.
+// Confirmed by the owner on 2026-11-30: these photos show a house built to the same project in a
+// different location, not the offered house. Alt texts describe only what is visible.
 export const propertyGallery: readonly PropertyMedia[] = [
-  { image: garden, alt: 'Dom w Pisarzowicach widziany z ogrodu z trawnikiem', caption: 'Dom i ogród' },
-  { image: terrace, alt: 'Elewacja domu w Pisarzowicach z wyjściem na taras', caption: 'Wyjście na taras' },
+  { image: garden, alt: 'Dom jednorodzinny widziany z ogrodu, z trawnikiem', caption: 'Dom i ogród' },
+  { image: terrace, alt: 'Elewacja domu jednorodzinnego z wyjściem na taras', caption: 'Wyjście na taras' },
   { image: entrance, alt: 'Wejście do domu i brama garażowa od strony ulicy', caption: 'Wejście i garaż' },
-  { image: side, alt: 'Boczna elewacja domu w Pisarzowicach od strony ogrodu', caption: 'Dom z boku' },
-  { image: rear, alt: 'Elewacja ogrodowa domu w Pisarzowicach na wprost', caption: 'Dom od strony ogrodu' },
-  { image: rearSide, alt: 'Boczna elewacja domu w Pisarzowicach z oknami poddasza', caption: 'Boczna elewacja' },
+  { image: side, alt: 'Boczna elewacja domu jednorodzinnego od strony ogrodu', caption: 'Dom z boku' },
+  { image: rear, alt: 'Elewacja ogrodowa domu jednorodzinnego na wprost', caption: 'Dom od strony ogrodu' },
+  { image: rearSide, alt: 'Boczna elewacja domu jednorodzinnego z oknami poddasza', caption: 'Boczna elewacja' },
 ];
 
 // Presentation diagrams traced from the source scans; originals retain dimension lines.

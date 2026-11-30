@@ -1,4 +1,5 @@
 import { CONTACT_MESSAGES, validateContactData } from '../lib/contact';
+import { trackEvent } from './consent';
 
 export function setupContactForm() {
   const form = document.querySelector<HTMLFormElement>('#contact-form');
@@ -69,9 +70,11 @@ export function setupContactForm() {
       });
       const result: unknown = await response.json().catch(() => null);
       if (response.ok && result && typeof result === 'object' && 'success' in result && result.success === true) {
+        const contactTopic = subject?.value ?? '';
         form.reset();
         updateFields();
         showStatus(CONTACT_MESSAGES.success, 'success');
+        trackEvent('generate_lead', { contact_topic: contactTopic });
       } else {
         const message = result && typeof result === 'object' && 'error' in result && typeof result.error === 'string'
           ? result.error

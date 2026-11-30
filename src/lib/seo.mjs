@@ -27,9 +27,27 @@ export function getBusinessSchema(site) {
     image: new URL('/og-image.jpg', site).href,
     telephone: company.telephone,
     email: company.email,
+    taxID: company.nip,
+    identifier: { '@type': 'PropertyValue', propertyID: 'REGON', value: company.regon },
+    foundingDate: company.foundingDate,
     sameAs: [company.googleBusinessProfile],
     address: { '@type': 'PostalAddress', ...company.address },
-    areaServed: company.citiesServed.map((name) => ({ '@type': 'City', name })),
+    areaServed: company.citiesServed.map((name) => ({ '@type': 'Place', name })),
+  };
+}
+
+/** @param {URL | string} site */
+export function getWebSiteSchema(site) {
+  const url = getCanonicalUrl('/', site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${url}#website`,
+    name: company.name,
+    alternateName: 'Invest Dom',
+    url,
+    inLanguage: 'pl-PL',
+    publisher: { '@id': `${url}#organization` },
   };
 }
 
@@ -45,7 +63,7 @@ export function getServiceSchema(site) {
     description: 'Budowa domów jednorodzinnych w Bielsku-Białej i okolicach: od fundamentów przez stan surowy i deweloperski po wykończenie pod klucz.',
     url,
     provider: { '@id': `${getCanonicalUrl('/', site)}#organization` },
-    areaServed: company.citiesServed.map((name) => ({ '@type': 'City', name })),
+    areaServed: company.citiesServed.map((name) => ({ '@type': 'Place', name })),
   };
 }
 

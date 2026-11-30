@@ -85,7 +85,7 @@ test('visible contact details, links and metadata use the confirmed business dat
     const body = page.html.split('<body')[1];
     assert.match(body, /href="tel:\+48571328993"/);
     assert.match(body, /\+48 571 328 993/);
-    assert.match(body, /ul\. Do lasu 25/);
+    assert.match(body, /ul\. Do Lasu 25/);
     const mailLinks = [...body.matchAll(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)];
     assert.ok(mailLinks.length > 0, page.path);
     for (const [, href, label] of mailLinks) {
@@ -102,7 +102,7 @@ test('visible contact details, links and metadata use the confirmed business dat
 test('quote links always preselect construction and property viewing keeps the offer name', () => {
   const links = (html) => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*((?:Zapytaj o wycenę(?: budowy)?|Umów oglądanie))\s*<\/a>/g)]
     .map(([, href, label]) => ({ url: new URL(href.replace(/&(?:amp|#38);/g, '&'), base), label }));
-  const propertyName = 'Dom wolnostojący w Pisarzowicach (etap II)';
+  const propertyName = 'Dom wolnostojący w Pisarzowicach';
 
   for (const path of ['/', '/budowa-domow-pod-klucz', '/projekty-domow']) {
     const page = pages.find((item) => item.path === path);
@@ -126,7 +126,7 @@ test('quote links always preselect construction and property viewing keeps the o
       assert.equal(url.searchParams.get('temat'), 'ogladanie');
       assert.equal(url.searchParams.get('nieruchomosc'), propertyName);
     }
-    for (const fact of ['830 000 zł', '135 m²', '650 m²', '4 pokoje i salon', 'Stan deweloperski', 'Etap II całej inwestycji jest w trakcie realizacji']) {
+    for (const fact of ['830 000 zł', '135 m²', '650 m²', '4 pokoje i salon', 'Stan surowy otwarty', 'Planowany stan deweloperski: III kw. 2027', 'za stan deweloperski']) {
       assert.ok(page.html.includes(fact), `${path}: ${fact}`);
     }
   }
@@ -144,7 +144,7 @@ test('investment exposes facts, project plans and usable image links in HTML wit
   assert.match(main, /<h3[^>]*>Parter<\/h3>/);
   assert.match(main, /<h3[^>]*>Poddasze<\/h3>/);
   assert.doesNotMatch(main, /Joanna Srokosz|Piotr Pezda|Źródło: dokumentacja|Uproszczone schematy|Wybierz zdjęcie/);
-  assert.match(main, /<p\b[^>]*>[^<]*stanie deweloperskim\.<\/p>\s*<p\b[^>]*>Zapraszamy do oglądania\.<\/p>/);
+  assert.match(main, /<p\b[^>]*>[^<]*jest planowany\.<\/p>\s*<p\b[^>]*>Zapraszamy do oglądania\.<\/p>/);
   const imageLinks = [...main.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*aria-label="(?:Powiększ zdjęcie|Powiększ rzut)/g)];
   assert.equal(imageLinks.length, 8, 'Six photos and two plans open through native links');
   const diagrams = parsePage(main).images.filter((image) => new URL(image.src, base).pathname.endsWith('.svg'));
@@ -173,7 +173,7 @@ test('business JSON-LD describes the confirmed builder without unsupported claim
     assert.equal(business.telephone, '+48571328993');
     assert.equal(business.email, 'kontakt@investdom.com.pl');
     assert.equal(business.legalName, 'FIRMA USŁUGOWA INVEST DOM Andrzej Paduch');
-    assert.equal(business.address.streetAddress, 'ul. Do lasu 25');
+    assert.equal(business.address.streetAddress, 'ul. Do Lasu 25');
     for (const key of ['geo', 'priceRange', 'serviceType', 'aggregateRating', 'review']) assert.equal(business[key], undefined, key);
     assert.ok(!business.areaServed.some((area) => area.name === 'powiat czechowicki'));
   }

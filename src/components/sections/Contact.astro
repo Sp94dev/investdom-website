@@ -127,10 +127,11 @@ import { CONTACT_LIMITS, CONTACT_SUBJECTS, PHONE_PATTERN } from "../../lib/conta
             </div>
             <div>
               <p class="text-stone-300 text-sm uppercase tracking-wider mb-1">
-                Biuro
+                Adres biura
               </p>
               <p class="text-lg text-white">{company.address.streetAddress}</p>
               <p class="text-stone-300">{company.address.postalCode} {company.address.addressLocality}</p>
+              <p class="text-stone-300 text-sm mt-2">{company.legalName}, NIP {company.nip}, REGON {company.regon}</p>
             </div>
           </div>
           <p><a href={company.googleBusinessProfile} target="_blank" rel="noopener noreferrer" class="text-white underline hover:text-sky-300">Profil Firmy w Google</a></p>
@@ -143,7 +144,7 @@ import { CONTACT_LIMITS, CONTACT_SUBJECTS, PHONE_PATTERN } from "../../lib/conta
           Wyślij wiadomość
         </h3>
         <div id="form-container">
-          <form id="contact-form" method="post" action="/api/contact" aria-labelledby="contact-form-heading" tabindex="-1" class="space-y-6">
+          <form id="contact-form" method="post" action="/api/contact" aria-labelledby="contact-form-heading" tabindex="-1" class="space-y-6 rounded-xl focus-visible:outline-offset-[12px]">
             <div class="hidden" aria-hidden="true">
               <label for="contact-website">Zostaw to pole puste</label>
               <input type="text" id="contact-website" name="website" autocomplete="off" tabindex="-1" />

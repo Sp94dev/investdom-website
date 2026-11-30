@@ -14,8 +14,10 @@ const currentYear = new Date().getFullYear();
           <Logo />
         </div>
         <p class="text-stone-300 max-w-sm">
-          Budujemy domy jednorodzinne w Bielsku-Białej i okolicach.
-          Prowadzimy też własną inwestycję w Pisarzowicach.
+          Sprzedajemy domy w Pisarzowicach koło Bielska-Białej i budujemy domy na zlecenie na Twojej działce.
+        </p>
+        <p class="text-stone-300 text-sm mt-4">
+          Działamy od {company.foundingYear} r.
         </p>
       </div>
       <div>
@@ -35,6 +37,14 @@ const currentYear = new Date().getFullYear();
               href={`mailto:${company.email}`}
               data-astro-reload
               class="hover:text-white transition-colors">{company.email}</a
+            >
+          </li>
+          <li>
+            <a
+              href={company.googleBusinessProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors">Profil Firmy w Google</a
             >
           </li>
         </ul>
@@ -67,19 +77,20 @@ const currentYear = new Date().getFullYear();
       </div>
       <div>
         <h3 class="font-heading font-bold text-lg mb-4">Gdzie budujemy?</h3>
-        <ul class="space-y-2 text-stone-300">
-          <li>Bielsko-Biała</li>
-          <li>Hałcnów</li>
-          <li>Komorowice</li>
-          <li>Szczyrk</li>
-          <li>Żywiec</li>
-          <li>Czechowice-Dziedzice</li>
-        </ul>
+        <p class="text-stone-300 leading-relaxed">
+          Bielsko-Biała, Żywiec, Czechowice-Dziedzice i okoliczne miejscowości.
+        </p>
       </div>
     </div>
     <div
-      class="pt-8 border-t border-navy-800 text-center text-stone-300 text-sm"
+      class="pt-8 border-t border-navy-800 text-center text-stone-300 text-sm space-y-3"
     >
+      <p>{company.legalName}, NIP {company.nip}, REGON {company.regon}</p>
+      <p>{company.address.streetAddress}, {company.address.postalCode} {company.address.addressLocality}</p>
+      <p class="space-x-4">
+        <a href="/polityka-prywatnosci" class="hover:text-white transition-colors underline underline-offset-4">Polityka prywatności</a>
+        <button type="button" data-cc="show-preferencesModal" class="hover:text-white transition-colors underline underline-offset-4 cursor-pointer">Ustawienia cookies</button>
+      </p>
       <p>&copy; {currentYear} INVESTDOM. Wszelkie prawa zastrzeżone.</p>
     </div>
   </Container>

@@ -29,7 +29,7 @@ test('every generated page exists, has its canonical source and only real local 
 });
 
 test('built Markdown contact links keep the selected topic and reference', async () => {
-  const house = 'Dom wolnostojący w Pisarzowicach (etap II)';
+  const house = 'Dom wolnostojący w Pisarzowicach';
   const cases = [
     ['/projekty-domow.md', 'Zapytaj o wycenę budowy', 'budowa', 'projekt'],
     ['/inwestycje/pisarzowice-etap-ii.md', 'Umów oglądanie', 'ogladanie', 'nieruchomosc'],
