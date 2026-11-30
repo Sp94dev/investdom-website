@@ -4,7 +4,6 @@ import Button from "../ui/Button.astro";
 import { Picture } from "astro:assets";
 import aboutImage from "../../assets/images/pisarzowice/IMG_3321.jpg";
 import { contactHref } from "../../lib/contact";
-import { company } from "../../data/company.mjs";
 import { properties } from "../../data/properties";
 
 const property = properties.find((item) => item.id === "pisarzowice-etap-ii")!;
@@ -74,7 +73,7 @@ const features = [
       <div class="space-y-6">
         <p class="text-lg text-slate-600 leading-relaxed">
           INVESTDOM to firma budowlana z Bielska-Białej. Budujemy domy jednorodzinne
-          w mieście i okolicznych miejscowościach. Osobą kontaktową w sprawie zapytań jest {company.contactPerson}.
+          w mieście i okolicznych miejscowościach.
         </p>
         <p class="text-lg text-slate-600 leading-relaxed">
           Nasza inwestycja w Pisarzowicach obejmuje dom o powierzchni {property.size}.
