@@ -33,9 +33,10 @@ const { lat, lng, label } = Astro.props;
     }).addTo(map);
     const icon = L.divIcon({
       className: 'location-map-pin',
-      html: '<img src="/favicon.svg" alt="" width="28" height="28" />',
-      iconSize: [44, 44],
-      iconAnchor: [22, 44],
+      html: '<div class="location-map-pin__drop"><img src="/favicon.svg" alt="" width="26" height="26" /></div>',
+      // 40x40 drop rotated -45deg: its sharp corner lands ~8px below the box, at bottom centre.
+      iconSize: [40, 40],
+      iconAnchor: [20, 48],
     });
     L.marker([lat, lng], { icon, title: el.dataset.label, alt: el.dataset.label }).addTo(map);
   }
@@ -51,17 +52,26 @@ const { lat, lng, label } = Astro.props;
 </script>
 
 <style is:global>
+  /* Outer Leaflet marker: no visual styles, Leaflet owns its transform (translate3d). */
   .location-map-pin {
+    background: none;
+    border: none;
+  }
+  .location-map-pin__drop {
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
     background: #fff;
     border: 2px solid #0b1f3b;
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
     box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
   }
-  .location-map-pin img {
+  .location-map-pin__drop img {
+    display: block;
     transform: rotate(45deg);
   }
 </style>
